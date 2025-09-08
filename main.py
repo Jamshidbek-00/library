@@ -8,4 +8,4 @@ init_db()
 app = FastAPI()
 app.include_router(book_router)
 
-uvicorn.run(app, port=8003)
+uvicorn.run(app, port=8001)

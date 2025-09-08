@@ -1,23 +1,19 @@
-import sqlite3
+from sqlalchemy import create_engine, MetaData, Table, Column, Integer, String, Float
 
-def get_connection():
-    return sqlite3.connect("library.db")
+DATABASE_URL = "sqlite:///dev.db"
+
+engine = create_engine(DATABASE_URL, echo=True)
+metadata = MetaData()
+
+books = Table(
+    "books",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("title", String, nullable=False),
+    Column("author", String),
+    Column("year", Integer),
+    Column("price", Float),
+)
 
 def init_db():
-    conn = get_connection()
-    cur = conn.cursor()
-
-    books_table_create = """
-        create table if not exists books(
-            id integer primary key autoincrement,
-            title text not null,
-            author text not null,
-            year integer not null,
-            price real not null
-        );
-    """
-
-    cur.execute(books_table_create)
-    conn.commit()
-    cur.close()
-    conn.close()
+    metadata.create_all(engine)
